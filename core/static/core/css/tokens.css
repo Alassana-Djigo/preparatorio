@@ -1,0 +1,34 @@
+/* Variáveis do sistema de design (ver docs/design-system.md). */
+
+:root {
+  --cor-fundo: #f7f6f2;
+  --cor-superficie: #ffffff;
+  --cor-texto: #202824;
+  --cor-texto-suave: #66716b;
+  --cor-destaque: #176b55;
+  --cor-destaque-escuro: #125a47;
+  --cor-destaque-suave: #e8f1ec;
+  --cor-borda: #dfe4df;
+  --cor-aviso: #b7791f;
+  --cor-erro: #b54747;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-12: 48px;
+  --espaco-16: 64px;
+  --espaco-24: 96px;
+
+  --raio-pequeno: 4px;
+  --raio-medio: 8px;
+  --raio-grande: 12px;
+  --sombra-suave: 0 1px 2px rgba(32, 40, 36, 0.06);
+  --duracao-curta: 150ms;
+  --duracao-media: 200ms;
+
+  --fonte-interface: "Plus Jakarta Sans", system-ui, sans-serif;
+  --fonte-editorial: "Instrument Serif", Georgia, serif;
+}

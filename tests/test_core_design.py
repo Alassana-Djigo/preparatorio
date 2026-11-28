@@ -1,0 +1,80 @@
+import re
+from pathlib import Path
+
+import pytest
+from django.contrib.staticfiles import finders
+
+PALETA = {
+    "cor-fundo": "#f7f6f2",
+    "cor-superficie": "#ffffff",
+    "cor-texto": "#202824",
+    "cor-texto-suave": "#66716b",
+    "cor-destaque": "#176b55",
+    "cor-destaque-escuro": "#125a47",
+    "cor-destaque-suave": "#e8f1ec",
+    "cor-borda": "#dfe4df",
+    "cor-aviso": "#b7791f",
+    "cor-erro": "#b54747",
+}
+
+
+def ler(caminho_estatico):
+    return Path(finders.find(caminho_estatico)).read_text(encoding="utf-8")
+
+
+def cores_do_css():
+    return dict(re.findall(r"--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;", ler("core/css/tokens.css")))
+
+
+def luminancia(cor):
+    canais = [int(cor[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = (c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in canais)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contraste(cor_a, cor_b):
+    claro, escuro = sorted((luminancia(cor_a), luminancia(cor_b)), reverse=True)
+    return (claro + 0.05) / (escuro + 0.05)
+
+
+def test_as_variaveis_de_cor_seguem_a_paleta_do_sistema_de_design():
+    assert cores_do_css() == PALETA
+
+
+@pytest.mark.parametrize(
+    ("texto", "fundo"),
+    [
+        ("cor-texto", "cor-fundo"),
+        ("cor-texto", "cor-superficie"),
+        ("cor-texto", "cor-destaque-suave"),
+        ("cor-texto-suave", "cor-fundo"),
+        ("cor-texto-suave", "cor-superficie"),
+        ("cor-destaque", "cor-fundo"),
+        ("cor-destaque", "cor-superficie"),
+        ("cor-destaque-escuro", "cor-fundo"),
+        ("cor-erro", "cor-fundo"),
+        ("cor-erro", "cor-superficie"),
+        ("#ffffff", "cor-destaque"),
+        ("#ffffff", "cor-destaque-escuro"),
+    ],
+)
+def test_os_pares_de_texto_cumprem_o_contraste_aa(texto, fundo):
+    cores = cores_do_css()
+    cor_texto = cores.get(texto, texto)
+    cor_fundo = cores.get(fundo, fundo)
+
+    assert contraste(cor_texto, cor_fundo) >= 4.5, f"{texto} sobre {fundo}"
+
+
+def test_o_anel_de_foco_tem_contraste_suficiente_com_o_fundo():
+    cores = cores_do_css()
+
+    assert contraste(cores["cor-destaque"], cores["cor-fundo"]) >= 3
+
+
+def test_a_cor_de_aviso_so_se_usa_em_bordas():
+    css = ler("core/css/base.css")
+    propriedades = re.findall(r"([a-z-]+):[^;]*var\(--cor-aviso\)", css)
+
+    assert propriedades, "o aviso de demonstração deveria usar a cor de aviso"
+    assert all(propriedade.startswith("border") for propriedade in propriedades)

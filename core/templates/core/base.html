@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Preparatório{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'core/css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+</head>
+<body>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="pagina">
+    <header class="cabecalho">
+      <div class="centro">
+        <a class="marca" href="{% url 'home' %}">Preparatório</a>
+        <nav aria-label="Principal">{% block navegacao %}{% endblock %}</nav>
+      </div>
+    </header>
+    <main id="conteudo" class="centro" tabindex="-1">
+      {% block conteudo %}{% endblock %}
+    </main>
+    <footer class="rodape">
+      <div class="centro">
+        <p>Projeto em desenvolvimento.</p>
+        {% if show_demo_data %}
+        <p class="demonstracao">Modo de demonstração: os dados mostrados nesta instalação podem não ser oficiais.</p>
+        {% endif %}
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
