@@ -21,6 +21,7 @@ O verde é a única cor de destaque principal. Os contrastes foram calculados co
 | Texto principal | `#202824` | 13,97:1 no fundo e 15,10:1 na superfície |
 | Texto secundário | `#66716B` | 4,69:1 no fundo e 5,07:1 na superfície (não usar mais claro) |
 | Destaque | `#176B55` | links e botões: 5,94:1 no fundo; texto branco sobre ele 6,42:1 |
+| Destaque escuro | `#125A47` | estado de hover dos botões; texto branco sobre ele 8,14:1 |
 | Destaque suave | `#E8F1EC` | fundos de realce; o texto principal sobre ele tem 13,11:1 |
 | Borda | `#DFE4DF` | divisórias discretas (1,19:1 no fundo) |
 | Aviso | `#B7791F` | ver regra abaixo |
@@ -68,6 +69,7 @@ Alternar listas, divisórias, colunas e layouts assimétricos: nem tudo é cart�
   --cor-texto: #202824;
   --cor-texto-suave: #66716b;
   --cor-destaque: #176b55;
+  --cor-destaque-escuro: #125a47;
   --cor-destaque-suave: #e8f1ec;
   --cor-borda: #dfe4df;
   --cor-aviso: #b7791f;
