@@ -193,7 +193,4 @@ Em produção, enquanto não houver dados verificados, esta página mostra o avi
 
 ## Questões em aberto
 
-- Recuperar a palavra-passe exige enviar emails. No desenvolvimento escrevem-se no terminal, mas em produção precisamos de um serviço de email. Tem de ser gratuito (regra de custos) e confiável, e a escolha fica para o passo da autenticação.
-- Aceitar também o email como nome de entrada, em vez de só o nome de utilizador.
-- Proteção de dados: rever os requisitos legais, o consentimento e a idade mínima antes de recolher dados de estudantes reais.
-- Verificar o email ao criar a conta, ou aceitar sem verificação nesta fase.
+As quatro questões que estavam aqui (serviço de email, entrada com o email, proteção de dados e verificação do email) foram decididas no [ADR 0011](adr/0011-autenticacao-do-estudante.md).
