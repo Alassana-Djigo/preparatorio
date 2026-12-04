@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Criar conta | Preparatório{% endblock %}
+
+{% block conteudo %}
+<section aria-labelledby="titulo-registo">
+  <h1 id="titulo-registo">Criar conta</h1>
+  <p>O registo de estudantes ainda não está aberto.</p>
+  <p><a href="{% url 'home' %}">Voltar à página inicial</a></p>
+</section>
+{% endblock %}
