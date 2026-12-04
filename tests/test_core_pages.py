@@ -10,7 +10,10 @@ def pagina(client):
     return client.get(reverse("home")).content.decode()
 
 
-def test_a_pagina_inicial_diz_o_que_ainda_nao_existe(pagina):
+def test_a_pagina_inicial_diz_o_que_ainda_nao_existe(client, settings):
+    settings.REGISTRATION_OPEN = False
+    pagina = client.get(reverse("home")).content.decode()
+
     assert "ainda não há aulas nem simulados" in pagina
     assert "O registo de estudantes ainda não está aberto." in pagina
     assert pagina.count('<span class="estado">Em desenvolvimento</span>') == 6
@@ -39,3 +42,12 @@ def test_o_aviso_de_demonstracao_so_aparece_com_a_opcao_ligada(client, settings,
     pagina = client.get(reverse("home")).content.decode()
 
     assert ("Modo de demonstração" in pagina) is ligada
+
+
+def test_com_o_registo_aberto_a_pagina_inicial_mostra_o_botao(client, settings):
+    settings.REGISTRATION_OPEN = True
+
+    pagina = client.get(reverse("home")).content.decode()
+
+    assert f'href="{reverse("registo")}"' in pagina
+    assert "O registo de estudantes ainda não está aberto." not in pagina

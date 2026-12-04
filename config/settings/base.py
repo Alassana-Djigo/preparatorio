@@ -73,6 +73,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.modo_demonstracao",
+                "accounts.context_processors.registo_aberto",
             ],
         },
     },
@@ -144,3 +145,6 @@ MAILERS = {
 
 # Mostrar dados de demonstração ao estudante (ADR 0009). Desligado por defeito.
 SHOW_DEMO_DATA = os.environ.get("DJANGO_SHOW_DEMO_DATA", "false").lower() == "true"
+
+# Registo de estudantes aberto (ADR 0011). Desligado por defeito.
+REGISTRATION_OPEN = os.environ.get("DJANGO_REGISTRATION_OPEN", "false").lower() == "true"

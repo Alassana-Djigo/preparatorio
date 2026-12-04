@@ -227,3 +227,58 @@ main.centro {
     scroll-behavior: auto !important;
   }
 }
+
+/* Formulários: rótulo visível, campo com contorno legível e erros com texto e ícone. */
+.formulario {
+  max-width: 28rem;
+}
+
+.campo {
+  margin-bottom: var(--espaco-6);
+}
+
+.campo label {
+  display: block;
+  margin-bottom: var(--espaco-2);
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--espaco-3);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-texto-suave);
+  border-radius: var(--raio-medio);
+  color: var(--cor-texto);
+  font: inherit;
+  transition: border-color var(--duracao-curta) ease-out;
+}
+
+.campo--erro input {
+  border: 2px solid var(--cor-erro);
+}
+
+.ajuda {
+  margin-top: var(--espaco-2);
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.ajuda ul {
+  margin: 0;
+  padding-left: var(--espaco-4);
+}
+
+.erro {
+  margin: var(--espaco-2) 0 0;
+  color: var(--cor-erro);
+}
+
+.mensagens {
+  margin: 0 0 var(--espaco-6);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-left: 4px solid var(--cor-destaque);
+  background: var(--cor-destaque-suave);
+  list-style: none;
+}

@@ -4,3 +4,6 @@ from .base import *  # noqa: F401,F403
 
 # No desenvolvimento vemos os dados de demonstração (ADR 0009).
 SHOW_DEMO_DATA = True
+
+# No desenvolvimento o registo está aberto (ADR 0011).
+REGISTRATION_OPEN = True

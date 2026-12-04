@@ -78,3 +78,12 @@ def test_a_cor_de_aviso_so_se_usa_em_bordas():
 
     assert propriedades, "o aviso de demonstração deveria usar a cor de aviso"
     assert all(propriedade.startswith("border") for propriedade in propriedades)
+
+
+def test_o_contorno_dos_campos_usa_o_texto_suave_e_nao_a_borda():
+    css = ler("core/css/base.css")
+    regra = re.search(r"\.campo input \{([^}]*)\}", css)
+
+    assert regra, "não encontrei a regra dos campos"
+    assert "border: 1px solid var(--cor-texto-suave)" in regra.group(1)
+    assert "--cor-borda" not in regra.group(1)

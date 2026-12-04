@@ -7,7 +7,11 @@
   <section aria-labelledby="titulo-intro">
     <h1 id="titulo-intro">Prepara-te para o exame de acesso à universidade.</h1>
     <p>Plataforma de estudo para estudantes angolanos. Em desenvolvimento: ainda não há aulas nem simulados.</p>
+    {% if registration_open %}
+    <p><a class="botao" href="{% url 'registo' %}">Criar conta</a></p>
+    {% else %}
     <p class="nota">O registo de estudantes ainda não está aberto.</p>
+    {% endif %}
   </section>
   <section aria-labelledby="titulo-roteiro">
     <h2 id="titulo-roteiro">O que vai existir</h2>

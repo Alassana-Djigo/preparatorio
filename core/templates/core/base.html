@@ -18,6 +18,11 @@
       </div>
     </header>
     <main id="conteudo" class="centro" tabindex="-1">
+      {% if messages %}
+      <ul class="mensagens" role="status">
+        {% for mensagem in messages %}<li>{{ mensagem }}</li>{% endfor %}
+      </ul>
+      {% endif %}
       {% block conteudo %}{% endblock %}
     </main>
     <footer class="rodape">
