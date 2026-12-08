@@ -43,6 +43,17 @@ O ramo `main` está protegido: só recebe código através de pull request com o
 
 7. Atualizar o `main` e limpar etiquetas de ramos antigos: `git switch main && git pull && git fetch --prune`.
 
+## Testes mais rápidos
+
+Criar a base de dados de testes é a parte mais lenta (uns 20 s num PC já aquecido, e mais num PC acabado de ligar). Para iterar depressa, guarda essa base de dados entre execuções:
+
+```bash
+pytest --reuse-db    # da segunda execução em diante demora uns 3 s
+pytest --create-db   # recria a base de dados: usar depois de alterar modelos ou migrações
+```
+
+Antes de cada commit corre sempre o `pytest` simples, que parte de uma base de dados nova. Uma base de dados guardada e desatualizada pode dar um falso verde.
+
 ## Mensagens de commit (Conventional Commits)
 
 Formato: `tipo(âmbito): descrição curta, no imperativo, em inglês`
