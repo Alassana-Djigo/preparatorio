@@ -87,3 +87,14 @@ def test_o_contorno_dos_campos_usa_o_texto_suave_e_nao_a_borda():
     assert regra, "não encontrei a regra dos campos"
     assert "border: 1px solid var(--cor-texto-suave)" in regra.group(1)
     assert "--cor-borda" not in regra.group(1)
+
+
+def test_os_alvos_de_toque_da_navegacao_tem_44px():
+    css = ler("core/css/base.css")
+    ligacoes = re.search(r"nav a:not\(\.botao\) \{([^}]*)\}", css)
+    sair = re.search(r"\.sair button \{([^}]*)\}", css)
+
+    assert ligacoes, "não encontrei a regra das ligações da navegação"
+    assert sair, "não encontrei a regra do botão de sair"
+    assert "min-height: 44px" in ligacoes.group(1)
+    assert "min-height: 44px" in sair.group(1)
