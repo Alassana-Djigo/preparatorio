@@ -1,11 +1,12 @@
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login
+from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import FormView
 
-from .forms import RegistoForm
+from .forms import EntrarForm, RegistoForm
 
 
 class RegistoView(FormView):
@@ -26,3 +27,23 @@ class RegistoView(FormView):
         login(self.request, utilizador)
         messages.success(self.request, "Conta criada. Bem-vindo ao Preparatório.")
         return super().form_valid(form)
+
+
+class EntrarView(LoginView):
+    template_name = "accounts/entrar.html"
+    authentication_form = EntrarForm
+    redirect_authenticated_user = True
+
+    def form_valid(self, form):
+        resposta = super().form_valid(form)
+        messages.success(self.request, f"Bem-vindo de volta, {form.get_user().get_username()}.")
+        return resposta
+
+
+class SairView(LogoutView):
+    """Só aceita POST (o Django não termina a sessão com um simples GET)."""
+
+    def post(self, request, *args, **kwargs):
+        resposta = super().post(request, *args, **kwargs)
+        messages.success(request, "Sessão terminada.")
+        return resposta

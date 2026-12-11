@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
 from .models import User
 
@@ -28,3 +28,17 @@ class RegistoForm(UserCreationForm):
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("Já existe uma conta com este email.")
         return email
+
+
+class EntrarForm(AuthenticationForm):
+    """Entrada com o nome de utilizador. A mensagem de erro não revela qual dos dados falhou."""
+
+    error_messages = {
+        "invalid_login": "Nome de utilizador ou palavra-passe incorretos.",
+        "inactive": "Nome de utilizador ou palavra-passe incorretos.",
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].label = "Nome de utilizador"
+        self.fields["password"].label = "Palavra-passe"

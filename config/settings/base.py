@@ -148,3 +148,8 @@ SHOW_DEMO_DATA = os.environ.get("DJANGO_SHOW_DEMO_DATA", "false").lower() == "tr
 
 # Registo de estudantes aberto (ADR 0011). Desligado por defeito.
 REGISTRATION_OPEN = os.environ.get("DJANGO_REGISTRATION_OPEN", "false").lower() == "true"
+
+# Entrada e saída (ADR 0011).
+LOGIN_URL = "entrar"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"

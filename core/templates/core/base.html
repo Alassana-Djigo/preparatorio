@@ -14,7 +14,18 @@
     <header class="cabecalho">
       <div class="centro">
         <a class="marca" href="{% url 'home' %}">Preparatório</a>
-        <nav aria-label="Principal">{% block navegacao %}{% endblock %}</nav>
+        <nav aria-label="Principal">
+          {% if user.is_authenticated %}
+          <form class="sair" method="post" action="{% url 'sair' %}">
+            {% csrf_token %}<button type="submit">Sair</button>
+          </form>
+          {% else %}
+          <a href="{% url 'entrar' %}">Entrar</a>
+          {% if registration_open %}
+          <a class="botao" href="{% url 'registo' %}">Criar conta</a>
+          {% endif %}
+          {% endif %}
+        </nav>
       </div>
     </header>
     <main id="conteudo" class="centro" tabindex="-1">

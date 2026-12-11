@@ -282,3 +282,41 @@ main.centro {
   background: var(--cor-destaque-suave);
   list-style: none;
 }
+
+/* Navegação do cabeçalho: ligações e botão de sair com alvos de toque de 44px. */
+nav {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+}
+
+nav a:not(.botao) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.sair {
+  margin: 0;
+}
+
+.sair button {
+  min-height: 44px;
+  padding: 0 var(--espaco-2);
+  background: none;
+  border: 0;
+  color: var(--cor-destaque);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.sair button:hover {
+  color: var(--cor-destaque-escuro);
+  text-decoration-thickness: 2px;
+}
+
+.formulario .nota {
+  margin-top: var(--espaco-6);
+}
