@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Nova palavra-passe | Preparatório{% endblock %}
+
+{% block conteudo %}
+{% if validlink %}
+<section class="formulario" aria-labelledby="titulo-nova">
+  <h1 id="titulo-nova">Nova palavra-passe</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "core/campo.html" with campo=form.new_password1 %}
+    {% include "core/campo.html" with campo=form.new_password2 %}
+    <button class="botao" type="submit">Guardar palavra-passe</button>
+  </form>
+</section>
+{% else %}
+<section aria-labelledby="titulo-invalida">
+  <h1 id="titulo-invalida">Ligação inválida</h1>
+  <p>Esta ligação já não é válida: pode ter expirado ou já ter sido usada.</p>
+  <p><a href="{% url 'recuperar' %}">Pede uma ligação nova</a></p>
+</section>
+{% endif %}
+{% endblock %}

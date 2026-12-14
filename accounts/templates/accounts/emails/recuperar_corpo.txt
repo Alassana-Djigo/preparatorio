@@ -1,0 +1,9 @@
+Olá, {{ user.get_username }}.
+
+Recebemos um pedido para recuperar a palavra-passe da tua conta no Preparatório.
+Para escolheres uma palavra-passe nova, abre esta ligação:
+
+{{ protocol }}://{{ domain }}{% url 'recuperar_confirmar' uidb64=uid token=token %}
+
+A ligação só funciona durante uma hora e uma só vez.
+Se não pediste isto, ignora este email: a tua palavra-passe não muda.

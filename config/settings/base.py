@@ -74,6 +74,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.modo_demonstracao",
                 "accounts.context_processors.registo_aberto",
+                "accounts.context_processors.recuperacao_ativa",
             ],
         },
     },
@@ -153,3 +154,8 @@ REGISTRATION_OPEN = os.environ.get("DJANGO_REGISTRATION_OPEN", "false").lower() 
 LOGIN_URL = "entrar"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
+
+# Recuperação da palavra-passe (ADR 0011). Desligada por defeito: em produção só se liga
+# quando houver um fornecedor de email configurado em MAILERS.
+PASSWORD_RESET_ENABLED = os.environ.get("DJANGO_PASSWORD_RESET_ENABLED", "false").lower() == "true"
+PASSWORD_RESET_TIMEOUT = 3600  # a ligação enviada por email vale uma hora
