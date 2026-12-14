@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Verifica o teu email | Preparatório{% endblock %}
+
+{% block conteudo %}
+<section aria-labelledby="titulo-enviado">
+  <h1 id="titulo-enviado">Verifica o teu email</h1>
+  <p>Se o email estiver registado, enviámos-te uma ligação para escolheres uma palavra-passe nova. Pode demorar alguns minutos, e a ligação só funciona durante uma hora.</p>
+  <p>Não a encontras? Vê a pasta de spam ou <a href="{% url 'recuperar' %}">pede outra vez</a>.</p>
+</section>
+{% endblock %}

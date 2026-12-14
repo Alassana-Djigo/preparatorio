@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, SetPasswordForm, UserCreationForm
 
 from .models import User
 
@@ -42,3 +42,11 @@ class EntrarForm(AuthenticationForm):
         super().__init__(*args, **kwargs)
         self.fields["username"].label = "Nome de utilizador"
         self.fields["password"].label = "Palavra-passe"
+
+
+class NovaPalavraPasseForm(SetPasswordForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["new_password1"].label = "Nova palavra-passe"
+        self.fields["new_password2"].label = "Confirmar a nova palavra-passe"
+        self.fields["new_password2"].help_text = ""

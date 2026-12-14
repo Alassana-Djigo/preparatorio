@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Palavra-passe alterada | Preparatório{% endblock %}
+
+{% block conteudo %}
+<section aria-labelledby="titulo-concluido">
+  <h1 id="titulo-concluido">Palavra-passe alterada</h1>
+  <p>Já podes entrar com a palavra-passe nova.</p>
+  <p><a class="botao" href="{% url 'entrar' %}">Entrar</a></p>
+</section>
+{% endblock %}

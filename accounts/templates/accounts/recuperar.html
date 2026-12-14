@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Recuperar a palavra-passe | Preparatório{% endblock %}
+
+{% block conteudo %}
+<section class="formulario" aria-labelledby="titulo-recuperar">
+  <h1 id="titulo-recuperar">Recuperar a palavra-passe</h1>
+  <p>Escreve o email da tua conta. Se existir, enviamos-te uma ligação para escolheres uma palavra-passe nova.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "core/campo.html" with campo=form.email %}
+    <button class="botao" type="submit">Enviar ligação</button>
+  </form>
+  <p class="nota"><a href="{% url 'entrar' %}">Voltar a entrar</a></p>
+</section>
+{% endblock %}

@@ -7,3 +7,6 @@ SHOW_DEMO_DATA = True
 
 # No desenvolvimento o registo está aberto (ADR 0011).
 REGISTRATION_OPEN = True
+
+# No desenvolvimento a recuperação da palavra-passe está ativa (ADR 0011).
+PASSWORD_RESET_ENABLED = True

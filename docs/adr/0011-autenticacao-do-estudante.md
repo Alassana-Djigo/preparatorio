@@ -29,3 +29,4 @@ A Fase 3 introduz o registo, a entrada e a recuperação da palavra-passe. O doc
 - Enquanto não houver fornecedor de email, um email mal escrito impede a recuperação dessa conta. Como o registo fica fechado em produção, nenhuma conta real está em risco.
 - Rever os termos, a privacidade e a idade mínima é uma tarefa fora do código, a fazer antes de abrir o registo.
 - A opção `REGISTRATION_OPEN` chega com o registo, no pull request seguinte.
+- A recuperação da palavra-passe é controlada pela opção `PASSWORD_RESET_ENABLED`, desligada por defeito e ligada no desenvolvimento, para que as ligações de recuperação não acabem escritas no terminal ou nos registos do servidor em produção. Liga-se quando houver um fornecedor de email configurado em `MAILERS`. A ligação enviada por email vale uma hora (`PASSWORD_RESET_TIMEOUT`).
