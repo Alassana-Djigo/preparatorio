@@ -103,3 +103,27 @@ pytest
 - [Domínio académico](docs/dominio-academico.md)
 - Decisões de arquitetura: pasta [docs/adr](docs/adr)
 - [Como contribuir](CONTRIBUTING.md)
+
+## Opções de configuração
+
+Estas variáveis de ambiente vêm desligadas por defeito. O `config/settings/dev.py` liga-as no desenvolvimento, e em produção só se ligam de propósito.
+
+| Variável | O que liga | Antes de ligar em produção |
+|---|---|---|
+| `DJANGO_SHOW_DEMO_DATA` | Mostra aos estudantes os dados de demonstração, sempre com a etiqueta (ADR 0009) | Normalmente fica desligada |
+| `DJANGO_REGISTRATION_OPEN` | Registo de estudantes (ADR 0011) | Rever os termos, a privacidade e a idade mínima |
+| `DJANGO_PASSWORD_RESET_ENABLED` | Recuperação da palavra-passe por email (ADR 0011) | Configurar um fornecedor de email em `MAILERS` |
+
+No desenvolvimento os emails aparecem escritos no terminal onde corre o servidor.
+
+## Páginas
+
+| Endereço | O que é |
+|---|---|
+| `/` | Página inicial |
+| `/conta/registo/` | Criar conta (só com o registo aberto) |
+| `/conta/entrar/` | Entrar |
+| `/conta/sair/` | Sair (só aceita POST, por isso é um botão e não uma ligação) |
+| `/conta/recuperar/` | Recuperar a palavra-passe (só com a recuperação ativa) |
+| `/area/` | Área do estudante (exige sessão) |
+| `/admin/` | Administração |
