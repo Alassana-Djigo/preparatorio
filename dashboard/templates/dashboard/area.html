@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}A minha área | Preparatório{% endblock %}
+
+{% block conteudo %}
+<div class="area">
+  <section aria-labelledby="titulo-area">
+    <h1 id="titulo-area">Olá, {{ user.get_username }}.</h1>
+    <p>Ainda não escolheste a universidade e o curso.</p>
+    <p><button class="botao" type="button" disabled>Escolher curso</button> <span class="nota">Em breve</span></p>
+  </section>
+  <section aria-labelledby="titulo-universidades">
+    <h2 id="titulo-universidades">Universidades</h2>
+    {% if instituicoes %}
+    <ul class="lista">
+      {% for instituicao in instituicoes %}
+      <li>{{ instituicao.name }}{% if instituicao.acronym %} ({{ instituicao.acronym }}){% endif %}<span class="estado">{{ instituicao.provenance_label }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Ainda não há universidades verificadas na plataforma.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

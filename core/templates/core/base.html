@@ -13,7 +13,7 @@
   <div class="pagina">
     <header class="cabecalho">
       <div class="centro">
-        <a class="marca" href="{% url 'home' %}">Preparatório</a>
+        <a class="marca" href="{% if user.is_authenticated %}{% url 'area' %}{% else %}{% url 'home' %}{% endif %}">Preparatório</a>
         <nav aria-label="Principal">
           {% if user.is_authenticated %}
           <form class="sair" method="post" action="{% url 'sair' %}">

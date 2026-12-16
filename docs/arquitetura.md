@@ -15,6 +15,7 @@ Primeira proposta, a rever com ADRs quando houver razão para mudar. Os nomes no
 | `exams` | Provas anteriores, simulados com cronómetro e resultados |
 | `tutor` | Professor com IA e validação matemática |
 | `voice` | Reconhecimento de fala, síntese de voz e aula por turnos |
+| `dashboard` | Área do estudante: junta, só para leitura, informação dos outros módulos |
 
 A administração de conteúdo usa o Django Admin, personalizado em cada módulo.
 
@@ -31,3 +32,4 @@ Cada módulo só pode depender dos que estão listados aqui. As dependências v�
 - `exams`: `accounts`, `academics`, `exercises`
 - `tutor`: `content`, `exercises`, `progress`
 - `voice`: `tutor`
+- `dashboard`: `accounts`, `academics` (e, quando existirem, `progress` e `exams`)

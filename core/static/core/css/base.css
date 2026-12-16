@@ -320,3 +320,28 @@ nav a:not(.botao) {
 .formulario .nota {
   margin-top: var(--espaco-6);
 }
+
+/* Botão inativo: aparece claramente desativado e não reage ao rato. */
+.botao:disabled {
+  background: var(--cor-borda);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto-suave);
+  cursor: not-allowed;
+}
+
+/* Área do estudante: secções separadas por espaço, sem cartões. */
+.area section + section {
+  margin-top: var(--espaco-12);
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cor-borda);
+  list-style: none;
+}
+
+.lista li {
+  padding: var(--espaco-3) 0;
+  border-bottom: 1px solid var(--cor-borda);
+}

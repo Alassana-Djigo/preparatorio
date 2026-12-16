@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "accounts",
     "academics",
     "core",
+    "dashboard",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -152,7 +153,7 @@ REGISTRATION_OPEN = os.environ.get("DJANGO_REGISTRATION_OPEN", "false").lower() 
 
 # Entrada e saída (ADR 0011).
 LOGIN_URL = "entrar"
-LOGIN_REDIRECT_URL = "home"
+LOGIN_REDIRECT_URL = "area"
 LOGOUT_REDIRECT_URL = "home"
 
 # Recuperação da palavra-passe (ADR 0011). Desligada por defeito: em produção só se liga
