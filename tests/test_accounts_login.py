@@ -44,7 +44,7 @@ def test_uma_entrada_valida_inicia_a_sessao_e_cumprimenta(client, ana):
     resposta = client.post(reverse("entrar"), {"username": "ana", "password": SENHA}, follow=True)
 
     assert client.session["_auth_user_id"] == str(ana.pk)
-    assert resposta.redirect_chain[-1][0] == reverse("home")
+    assert resposta.redirect_chain[-1][0] == reverse("area")
     assert "Bem-vindo de volta, ana." in resposta.content.decode()
 
 
@@ -85,17 +85,17 @@ def test_um_destino_externo_e_ignorado(client, ana):
     resposta = entrar(client, next="https://exemplo.com/roubo")
 
     assert resposta.status_code == 302
-    assert resposta.url == reverse("home")
+    assert resposta.url == reverse("area")
 
 
 @pytest.mark.django_db
-def test_quem_ja_tem_sessao_e_enviado_para_a_pagina_inicial(client, ana):
+def test_quem_ja_tem_sessao_e_enviado_para_a_sua_area(client, ana):
     client.login(username="ana", password=SENHA)
 
     resposta = client.get(reverse("entrar"))
 
     assert resposta.status_code == 302
-    assert resposta.url == reverse("home")
+    assert resposta.url == reverse("area")
 
 
 @pytest.mark.django_db
@@ -155,5 +155,5 @@ def test_o_cabecalho_de_quem_tem_sessao_mostra_sair_como_formulario(client, ana)
 
 def test_as_definicoes_de_entrada_e_saida(settings):
     assert settings.LOGIN_URL == "entrar"
-    assert settings.LOGIN_REDIRECT_URL == "home"
+    assert settings.LOGIN_REDIRECT_URL == "area"
     assert settings.LOGOUT_REDIRECT_URL == "home"

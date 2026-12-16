@@ -96,7 +96,7 @@ def test_um_registo_valido_cria_a_conta_e_inicia_a_sessao(client, settings):
     assert utilizador.password != SENHA
     assert utilizador.check_password(SENHA)
     assert client.session["_auth_user_id"] == str(utilizador.pk)
-    assert resposta.redirect_chain[-1][0] == reverse("home")
+    assert resposta.redirect_chain[-1][0] == reverse("area")
     assert "Conta criada." in resposta.content.decode()
 
 
@@ -154,7 +154,7 @@ def test_o_campo_com_erro_fica_marcado_para_leitores_de_ecra(client, settings):
 
 
 @pytest.mark.django_db
-def test_quem_ja_tem_sessao_e_enviado_para_a_pagina_inicial(client, settings):
+def test_quem_ja_tem_sessao_e_enviado_para_a_sua_area(client, settings):
     settings.REGISTRATION_OPEN = True
     User.objects.create_user("ana", "ana@exemplo.ao", SENHA)
     client.login(username="ana", password=SENHA)
@@ -162,7 +162,7 @@ def test_quem_ja_tem_sessao_e_enviado_para_a_pagina_inicial(client, settings):
     resposta = client.get(reverse("registo"))
 
     assert resposta.status_code == 302
-    assert resposta.url == reverse("home")
+    assert resposta.url == reverse("area")
 
 
 @pytest.mark.django_db

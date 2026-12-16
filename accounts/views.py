@@ -19,14 +19,14 @@ from .forms import EntrarForm, NovaPalavraPasseForm, RegistoForm
 class RegistoView(FormView):
     template_name = "accounts/registo.html"
     form_class = RegistoForm
-    success_url = reverse_lazy("home")
+    success_url = reverse_lazy("area")
 
     def dispatch(self, request, *args, **kwargs):
         if not getattr(settings, "REGISTRATION_OPEN", False):
             estado = 403 if request.method == "POST" else 200
             return render(request, "accounts/registo_fechado.html", status=estado)
         if request.user.is_authenticated:
-            return redirect("home")
+            return redirect("area")
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
