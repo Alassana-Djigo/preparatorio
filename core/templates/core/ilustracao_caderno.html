@@ -1,0 +1,56 @@
+<svg class="caderno" viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <style>
+    .caderno .escreve { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .caderno .lapis-pos { transform-box: view-box; }
+    @media (prefers-reduced-motion: no-preference) {
+      .caderno .escreve { animation: 12s linear infinite; }
+      .caderno .escreve-a { animation-name: escrever-a; }
+      .caderno .escreve-b { animation-name: escrever-b; }
+      .caderno .escreve-c { animation-name: escrever-c; }
+      .caderno .lapis-pos { animation: 12s linear infinite mover-lapis; }
+      .caderno .lapis-mao { animation: 0.45s ease-in-out infinite alternate tremer-lapis; }
+    }
+    @keyframes escrever-a { 0%, 4% { stroke-dashoffset: 1; opacity: 1; } 28% { stroke-dashoffset: 0; } 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes escrever-b { 0%, 32% { stroke-dashoffset: 1; opacity: 1; } 52% { stroke-dashoffset: 0; } 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes escrever-c { 0%, 56% { stroke-dashoffset: 1; opacity: 1; } 76% { stroke-dashoffset: 0; } 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes mover-lapis {
+      0%, 4% { transform: translate(140px, 151px); opacity: 1; }
+      28% { transform: translate(332px, 151px); }
+      32% { transform: translate(140px, 196px); }
+      52% { transform: translate(272px, 196px); }
+      56% { transform: translate(140px, 241px); }
+      76% { transform: translate(332px, 241px); opacity: 1; }
+      92% { transform: translate(332px, 241px); opacity: 1; }
+      100% { transform: translate(332px, 241px); opacity: 0; }
+    }
+    @keyframes tremer-lapis { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+  </style>
+  <circle cx="240" cy="225" r="205" fill="var(--cor-destaque-suave)"/>
+  <g transform="rotate(-3 240 225)">
+    <rect x="118" y="76" width="262" height="330" rx="16" fill="var(--cor-texto)" opacity="0.07"/>
+    <rect x="110" y="64" width="262" height="330" rx="16" fill="var(--cor-superficie)" stroke="var(--cor-borda)" stroke-width="2"/>
+    <path d="M138 108h96" stroke="var(--cor-destaque)" stroke-width="9" stroke-linecap="round"/>
+    <g stroke="var(--cor-borda)" stroke-width="2" stroke-linecap="round">
+      <path d="M138 160h200M138 205h200M138 250h200M138 295h200M138 340h200"/>
+    </g>
+    <g fill="none" stroke="var(--cor-texto)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path class="escreve escreve-a" pathLength="1" d="M140 151q6-14 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0"/>
+      <path class="escreve escreve-b" pathLength="1" d="M140 196q6-14 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0"/>
+      <path class="escreve escreve-c" pathLength="1" d="M140 241q6-14 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0"/>
+    </g>
+    <circle cx="316" cy="345" r="26" fill="var(--cor-destaque)"/>
+    <path d="M304 346l9 9 16-18" fill="none" stroke="var(--cor-superficie)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(332 241)" class="lapis-pos">
+      <g class="lapis-mao">
+        <g transform="rotate(38)">
+          <path d="M0 0l-7-22h14z" fill="var(--cor-borda)"/>
+          <path d="M0 0l-2.6-8h5.2z" fill="var(--cor-texto)"/>
+          <rect x="-7" y="-112" width="14" height="90" fill="var(--cor-destaque)"/>
+          <rect x="-7" y="-112" width="5" height="90" fill="var(--cor-destaque-escuro)" opacity="0.55"/>
+          <rect x="-7" y="-122" width="14" height="10" fill="var(--cor-borda)"/>
+          <rect x="-7" y="-136" width="14" height="14" rx="3" fill="var(--cor-texto-suave)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

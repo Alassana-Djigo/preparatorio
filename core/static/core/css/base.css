@@ -234,7 +234,7 @@ main.centro {
 }
 
 .campo {
-  margin-bottom: var(--espaco-6);
+  margin-bottom: var(--espaco-4);
 }
 
 .campo label {
@@ -344,4 +344,37 @@ nav a:not(.botao) {
 .lista li {
   padding: var(--espaco-3) 0;
   border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Entrar e criar conta: formulário compacto, a caber num só ecrã. */
+.formulario h1 {
+  margin: 0 0 var(--espaco-4);
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+/* Em ecrãs largos o formulário fica à esquerda e a ilustração à direita; no telemóvel não aparece. */
+.ilustracao {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .com-ilustracao {
+    display: grid;
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    gap: calc(var(--espaco-6) * 2);
+    align-items: center;
+  }
+
+  .ilustracao {
+    display: block;
+  }
+
+  .ilustracao svg {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    margin-inline: auto;
+  }
 }
