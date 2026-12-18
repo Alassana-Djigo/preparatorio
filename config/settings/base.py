@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     # Módulos do projeto
     "accounts",
     "academics",
+    "content",
     "core",
     "dashboard",
 ]
