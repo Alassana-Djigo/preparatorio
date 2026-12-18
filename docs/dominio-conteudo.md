@@ -109,6 +109,17 @@ Construímos a cadeia inteira com uma só disciplina antes de a alargar:
 5. As aulas, com fórmulas (decisão própria num ADR).
 6. O módulo `exercises` e a prática de perguntas.
 
+## Importar um programa oficial
+
+Os programas entram por um ficheiro de dados e um comando, e não à mão:
+
+```bash
+python manage.py import_syllabus content/data/uan-2026-2027-ciencias-exactas-matematica.json --dry-run
+python manage.py import_syllabus content/data/uan-2026-2027-ciencias-exactas-matematica.json
+```
+
+O primeiro só mostra o que faria. Tudo entra como **oficial e por verificar**, por isso nada aparece aos estudantes. Para verificar, compara os itens com o documento no administrador (Conteúdo, Programas oficiais) e marca como verificados, por esta ordem: a instituição, o concurso de acesso e o programa. Só quando os três estão verificados é que os tópicos chegam ao estudante. O comando recusa importar outra vez a mesma disciplina no mesmo programa.
+
 ## Por decidir
 
 - A duração do exame de Matemática da UAN.
