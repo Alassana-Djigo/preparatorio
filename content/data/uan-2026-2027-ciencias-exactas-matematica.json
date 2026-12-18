@@ -1,0 +1,249 @@
+{
+  "source": {
+    "kind": "official_program",
+    "title": "Tópicos para o exame de acesso 2026/2027, Subcomissão de Ciências Exactas (UAN)",
+    "url": "https://www.uan.ao/arquivos/portal/topicos/exactas.pdf"
+  },
+  "institution": {"name": "Universidade Agostinho Neto", "acronym": "UAN"},
+  "academic_year": "2026/2027",
+  "syllabus": "Ciências Exactas",
+  "subject": "Matemática",
+  "notes": [
+    "Transcrito do texto extraído do PDF: confirmar cada linha contra o documento antes de marcar como verificado.",
+    "No documento, a classe vem entre parênteses no fim do título de cada tópico; aqui vai no campo grade.",
+    "O último subtópico do tópico 4 vem numerado 3.5 no documento (esperava-se 4.5). Mantida a numeração do documento.",
+    "Os subtópicos 2.2 e 2.3 aparecem na mesma linha no texto extraído. Separados em dois itens.",
+    "Na 10.2 e na 10.3 o documento diz cos en α. Mantido como está.",
+    "Os expoentes (an, R2, R3) vêm sem formatação no texto extraído."
+  ],
+  "topics": [
+    {
+      "label": "1",
+      "text": "Problemas geométricos no plano e no espaço.",
+      "grade": 10,
+      "children": [
+        {"label": "1.1", "text": "Introdução."},
+        {"label": "1.2", "text": "Problemas geométricos e estratégias de resolução."},
+        {"label": "1.3", "text": "Polígonos regulares. Poliedros regulares."},
+        {"label": "1.4", "text": "Representação de sólidos."},
+        {"label": "1.5", "text": "Interpretação de um desenho."},
+        {"label": "1.6", "text": "Rectas e planos no espaço."},
+        {"label": "1.7", "text": "Projecção ortogonal de um ponto sobre uma recta e sobre um plano."},
+        {"label": "1.8", "text": "Plano mediador."},
+        {"label": "1.9", "text": "Posições relativas de rectas no espaço."},
+        {"label": "1.10", "text": "Posições relativas de rectas e planos no espaço."},
+        {"label": "1.11", "text": "Posições relativas de dois planos."}
+      ]
+    },
+    {
+      "label": "2",
+      "text": "Referências no plano. Conjunto de pontos e condições.",
+      "grade": 10,
+      "children": [
+        {"label": "2.1", "text": "Referências no plano."},
+        {"label": "2.2", "text": "As condições como expressões matemáticas."},
+        {"label": "2.3", "text": "Proposições elementares. Operações lógicas."},
+        {"label": "2.4", "text": "Propriedades das operações lógicas."},
+        {"label": "2.5", "text": "Operações com condições e com conjuntos."},
+        {"label": "2.6", "text": "Conjunção de condições e intersecção de conjuntos."},
+        {"label": "2.7", "text": "Disjunção de condições e reunião de conjuntos."},
+        {"label": "2.8", "text": "Negação e complementação."},
+        {"label": "2.9", "text": "Condições incompatíveis e conjuntos disjuntos."},
+        {"label": "2.10", "text": "Leis de Morgan."},
+        {"label": "2.11", "text": "Conjuntos numéricos."},
+        {"label": "2.12", "text": "Conjuntos e condições no plano."},
+        {"label": "2.13", "text": "Disjunção e conjunção de condições em R2."}
+      ]
+    },
+    {
+      "label": "3",
+      "text": "Coordenadas no espaço. Condições no espaço.",
+      "grade": 10,
+      "children": [
+        {"label": "3.1", "text": "Sistema de coordenadas no espaço."},
+        {"label": "3.2", "text": "Coordenadas dos pontos dos eixos coordenados."},
+        {"label": "3.3", "text": "Planos perpendiculares aos eixos."},
+        {"label": "3.4", "text": "Coordenadas de um ponto no espaço."},
+        {"label": "3.5", "text": "Conjunto R3."},
+        {"label": "3.6", "text": "Condições no espaço."}
+      ]
+    },
+    {
+      "label": "4",
+      "text": "Distância entre dois pontos. Circunferência e elipse. Superfície esférica.",
+      "grade": 10,
+      "children": [
+        {"label": "4.1", "text": "Distância entre dois pontos do plano."},
+        {"label": "4.2", "text": "Mediatriz de um segmento de recta."},
+        {"label": "4.3", "text": "Circunferência e círculo."},
+        {"label": "4.4", "text": "Elipse."},
+        {"label": "3.5", "text": "Distância entre dois pontos no espaço. Plano mediador. Superfície esférica e esfera."}
+      ]
+    },
+    {
+      "label": "5",
+      "text": "Vectores no plano e no espaço. Operações com vectores. Equação vectorial da recta no plano e no espaço.",
+      "grade": 10,
+      "children": [
+        {"label": "5.1", "text": "Vectores no plano e no espaço."},
+        {"label": "5.2", "text": "Equações vectoriais"}
+      ]
+    },
+    {
+      "label": "6",
+      "text": "Potências an e radicais.",
+      "grade": 10,
+      "children": [
+        {"label": "6.1", "text": "Revisão e sistematização da potenciação de expoente inteiro."},
+        {"label": "6.2", "text": "Potenciação com expoente racional."},
+        {"label": "6.3", "text": "Cálculo com radicais."}
+      ]
+    },
+    {
+      "label": "7",
+      "text": "Funções e gráficos. Função módulo.",
+      "grade": 10,
+      "children": [
+        {"label": "7.1", "text": "Revisão da noção da função como correspondência unívoca."},
+        {"label": "7.2", "text": "Gráficos das funções afim, linear e constante."},
+        {"label": "7.3", "text": "Estudo das características de uma função por observação do gráfico."},
+        {"label": "7.4", "text": "Definições."},
+        {"label": "7.5", "text": "Extremos de uma função."},
+        {"label": "7.6", "text": "Transformações de funções."}
+      ]
+    },
+    {
+      "label": "8",
+      "text": "Função quadrática. Parábola.",
+      "grade": 10,
+      "children": [
+        {"label": "8.1", "text": "Introdução da função quadrática."},
+        {"label": "8.2", "text": "Gráfico de uma função quadrática."},
+        {"label": "8.3", "text": "Eixo de simetria e vértice do gráfico."},
+        {"label": "8.4", "text": "Zeros da função quadrática. Equações do 2º grau."},
+        {"label": "8.5", "text": "Sinal da função quadrática."},
+        {"label": "8.6", "text": "Inequações do 2º grau."},
+        {"label": "8.7", "text": "Parábola."}
+      ]
+    },
+    {
+      "label": "9",
+      "text": "Operações com polinómios. Decomposição de polinómios em factores.",
+      "grade": 10,
+      "children": [
+        {"label": "9.1", "text": "Revisão das operações com polinómios."},
+        {"label": "9.2", "text": "Regra de Ruffini."},
+        {"label": "9.3", "text": "Teorema do resto. Zeros de um polinómio."},
+        {"label": "9.4", "text": "Decomposição de polinómios em factores. Determinação das raízes de um polinómio."}
+      ]
+    },
+    {
+      "label": "10",
+      "text": "Trigonometria.",
+      "grade": 11,
+      "children": [
+        {"label": "10.1", "text": "Medidas de um ângulo. Generalização de um ângulo. As razões trigonométricas."},
+        {"label": "10.2", "text": "As funções trigonométricas y = sen α, y = cos en α, y = tg α para quaisquer ângulos. Equações trigonométricas. Redução ao 1º quadrante."},
+        {"label": "10.3", "text": "Equações trigonométricas sen α = a, cos en α = a, tg α = a, redução ao 1º quadrante."}
+      ]
+    },
+    {
+      "label": "11",
+      "text": "Produto escalar de dois vectores no plano e no espaço. Perpendiculares de vectores e rectas. Intersecção de planos e rectas no espaço.",
+      "grade": 11,
+      "children": [
+        {"label": "11.1", "text": "Produto escalar."},
+        {"label": "11.2", "text": "Perpendicularidade de vectores e rectas. Conjuntos definidos por condições."},
+        {"label": "11.3", "text": "Planos. Intersecção de planos e rectas no espaço."}
+      ]
+    },
+    {
+      "label": "12",
+      "text": "Sucessões.",
+      "grade": 11,
+      "children": [
+        {"label": "12.1", "text": "Sucessões. Sucessões monótonas e sucessões limitadas."},
+        {"label": "12.2", "text": "Progressões aritméticas e progressões geométricas."},
+        {"label": "12.3", "text": "Progressão geométrica. Definições."}
+      ]
+    },
+    {
+      "label": "13",
+      "text": "Limite de uma sucessão. Cálculo de limite de sucessões. Número de Neper. Indução matemática.",
+      "grade": 11,
+      "children": [
+        {"label": "13.1", "text": "Limite de uma sucessão."},
+        {"label": "13.2", "text": "Cálculo de limite de sucessões. Número de Neper."},
+        {"label": "13.3", "text": "Indução matemática."}
+      ]
+    },
+    {
+      "label": "14",
+      "text": "Estatística.",
+      "grade": 11,
+      "children": [
+        {"label": "14.1", "text": "O objecto da estatística. Conceitos básicos."},
+        {"label": "14.2", "text": "Organização e apresentação dos dados."},
+        {"label": "14.3", "text": "Medidas de localização."},
+        {"label": "14.4", "text": "Medidas de dispersão."},
+        {"label": "14.5", "text": "Distribuições binominais."}
+      ]
+    },
+    {
+      "label": "15",
+      "text": "Funções.",
+      "grade": 12,
+      "children": [
+        {"label": "15.1", "text": "Funções racionais."},
+        {"label": "15.2", "text": "Funções irracionais."},
+        {"label": "15.3", "text": "Operações com funções. Resolução de problemas envolvendo funções."}
+      ]
+    },
+    {
+      "label": "16",
+      "text": "Funções II: funções exponenciais e funções logarítmicas.",
+      "grade": 12,
+      "children": [
+        {"label": "16.1", "text": "Funções exponenciais e funções logarítmicas."},
+        {"label": "16.2", "text": "Funções logarítmicas."}
+      ]
+    },
+    {
+      "label": "17",
+      "text": "Funções trigonométricas. Equações trigonométricas.",
+      "grade": 12,
+      "children": [
+        {"label": "17.1", "text": "Revisão de algumas noções trigonométricas já estudadas."},
+        {"label": "17.2", "text": "Funções trigonométricas. Equações trigonométricas."},
+        {"label": "17.3", "text": "Transformações de expressões trigonométricas."}
+      ]
+    },
+    {
+      "label": "18",
+      "text": "Limites de funções e continuidade de funções.",
+      "grade": 12,
+      "children": [
+        {"label": "18.1", "text": "Limite de funções."},
+        {"label": "18.2", "text": "Continuidade de uma função."}
+      ]
+    },
+    {
+      "label": "19",
+      "text": "Derivadas.",
+      "grade": 12,
+      "children": [
+        {"label": "19.1", "text": "Introdução ao conceito de derivada."},
+        {"label": "19.2", "text": "Aplicações das derivadas."}
+      ]
+    },
+    {
+      "label": "20",
+      "text": "Funções e integrais.",
+      "grade": 12,
+      "children": [
+        {"label": "20.1", "text": "Noção de integral."},
+        {"label": "20.2", "text": "Primitivas de uma função."}
+      ]
+    }
+  ]
+}
