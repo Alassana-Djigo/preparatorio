@@ -19,8 +19,8 @@ O documento da UAN tem pequenas gralhas na numeração (por exemplo, um subtópi
 
 ## Conceitos
 
-- **Programa oficial** (`Syllabus`): a lista de tópicos que uma universidade publica para um ciclo de admissão e uma área. É um dado oficial, com fonte e verificação, como as universidades e os cursos.
-- **Item do programa** (`SyllabusItem`): uma linha desse documento, com a numeração e o texto como foram publicados.
+- **Programa oficial** (`Syllabus`): a lista de tópicos que uma universidade publica para um ciclo de admissão e uma área. É um dado oficial, com fonte e verificação, como as universidades e os cursos. A instituição vem do concurso de acesso.
+- **Item do programa** (`SyllabusItem`): uma linha desse documento, com a numeração e o texto como foram publicados. Os itens não têm verificação própria: o programa é verificado por inteiro, depois de comparado com o documento.
 - **Tópico** (`Topic`): a matéria tal como nós a ensinamos, organizada por disciplina e classe, com subtópicos. É a nossa estrutura, e é a ela que se ligam as aulas e as perguntas.
 - **Aula** (`Lesson`): um texto explicativo de um tópico.
 - **Pergunta** (`Question`) e **opção** (`Choice`): um exercício de um tópico, de escolha múltipla ou de resposta aberta.
@@ -36,8 +36,7 @@ erDiagram
     TOPIC ||--o{ LESSON : "tem"
     TOPIC ||--o{ QUESTION : "tem"
     QUESTION ||--o{ CHOICE : "tem"
-    INSTITUTION ||--o{ SYLLABUS : "publica"
-    ADMISSION_CYCLE ||--o{ SYLLABUS : "vale para"
+    ADMISSION_CYCLE ||--o{ SYLLABUS : "tem"
     SYLLABUS ||--o{ SYLLABUS_ITEM : "lista"
     TOPIC ||--o{ SYLLABUS_ITEM : "é pedido em"
     TOPIC {

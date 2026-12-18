@@ -10,6 +10,7 @@ DEPENDENCIAS = {
     "core": set(),
     "accounts": set(),
     "academics": set(),
+    "content": {"academics"},
     "dashboard": {"accounts", "academics"},
 }
 MODULOS = set(DEPENDENCIAS)
