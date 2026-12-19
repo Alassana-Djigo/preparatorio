@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}{{ disciplina.name }} | Preparatório{% endblock %}
+
+{% block conteudo %}
+<div class="programa">
+  <p><a href="{% url 'area' %}">Voltar à minha área</a></p>
+  <h1>{{ disciplina.name }}</h1>
+  {% for programa in programas %}
+  <p class="nota">Programa oficial: {{ programa.name }}, {{ programa.admission_cycle }}.
+    <span class="estado">{{ programa.provenance_label }}</span>
+    {% if programa.source and programa.source.url %}<a href="{{ programa.source.url }}" rel="noopener">Ver o documento oficial</a>{% endif %}
+  </p>
+  {% endfor %}
+  {% for classe in classes %}
+  <section aria-labelledby="classe-{{ forloop.counter }}">
+    <h2 id="classe-{{ forloop.counter }}">{{ classe.titulo }}</h2>
+    {% for entrada in classe.topicos %}
+    <details>
+      <summary><span class="numero">{{ entrada.numero }}</span>{{ entrada.topico.title }}</summary>
+      {% if entrada.subtopicos %}
+      <ol class="subtopicos">
+        {% for sub in entrada.subtopicos %}
+        <li><span class="numero">{{ sub.numero }}</span>{{ sub.topico.title }}</li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </details>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

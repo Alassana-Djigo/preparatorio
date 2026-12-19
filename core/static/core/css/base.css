@@ -378,3 +378,55 @@ nav a:not(.botao) {
     margin-inline: auto;
   }
 }
+
+/* Programa de uma disciplina: tópicos por classe, com os subtópicos a abrir e fechar. */
+.programa h2 {
+  margin: var(--espaco-12) 0 var(--espaco-4);
+}
+
+.programa details {
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.programa summary {
+  display: flex;
+  gap: var(--espaco-3);
+  align-items: baseline;
+  min-height: 44px;
+  padding: var(--espaco-3) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.programa summary::-webkit-details-marker {
+  display: none;
+}
+
+.programa summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--cor-texto-suave);
+}
+
+.programa details[open] summary::after {
+  content: "−";
+}
+
+.programa .numero {
+  min-width: 3rem;
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.subtopicos {
+  margin: 0 0 var(--espaco-4);
+  padding: 0;
+  list-style: none;
+}
+
+.subtopicos li {
+  display: flex;
+  gap: var(--espaco-3);
+  padding: var(--espaco-2) 0;
+}

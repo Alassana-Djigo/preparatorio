@@ -11,7 +11,7 @@ DEPENDENCIAS = {
     "accounts": set(),
     "academics": set(),
     "content": {"academics"},
-    "dashboard": {"accounts", "academics"},
+    "dashboard": {"accounts", "academics", "content"},
 }
 MODULOS = set(DEPENDENCIAS)
 
