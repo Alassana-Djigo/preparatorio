@@ -32,4 +32,4 @@ Cada módulo só pode depender dos que estão listados aqui. As dependências v�
 - `exams`: `accounts`, `academics`, `exercises`
 - `tutor`: `content`, `exercises`, `progress`
 - `voice`: `tutor`
-- `dashboard`: `accounts`, `academics` (e, quando existirem, `progress` e `exams`)
+- `dashboard`: `accounts`, `academics`, `content` (e, quando existirem, `progress` e `exams`)

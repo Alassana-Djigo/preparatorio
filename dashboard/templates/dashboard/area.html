@@ -9,6 +9,18 @@
     <p>Ainda não escolheste a universidade e o curso.</p>
     <p><button class="botao" type="button" disabled>Escolher curso</button> <span class="nota">Em breve</span></p>
   </section>
+  <section aria-labelledby="titulo-disciplinas">
+    <h2 id="titulo-disciplinas">Disciplinas</h2>
+    {% if disciplinas %}
+    <ul class="lista">
+      {% for disciplina in disciplinas %}
+      <li><a href="{% url 'disciplina' disciplina.pk %}">{{ disciplina.name }}</a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Ainda não há disciplinas disponíveis.</p>
+    {% endif %}
+  </section>
   <section aria-labelledby="titulo-universidades">
     <h2 id="titulo-universidades">Universidades</h2>
     {% if instituicoes %}
