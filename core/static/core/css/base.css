@@ -430,3 +430,8 @@ nav a:not(.botao) {
   gap: var(--espaco-3);
   padding: var(--espaco-2) 0;
 }
+
+/* O bloco principal só recebe foco por "Saltar para o conteúdo". Não é um controlo, não leva contorno. */
+main[tabindex="-1"]:focus {
+  outline: none;
+}

@@ -98,3 +98,10 @@ def test_os_alvos_de_toque_da_navegacao_tem_44px():
     assert sair, "não encontrei a regra do botão de sair"
     assert "min-height: 44px" in ligacoes.group(1)
     assert "min-height: 44px" in sair.group(1)
+
+
+def test_o_bloco_principal_nao_mostra_contorno_de_foco():
+    css = ler("core/css/base.css")
+
+    assert re.search(r'main\[tabindex="-1"\]:focus \{\s*outline: none;', css)
+    assert re.search(r":focus-visible \{\s*outline: 2px solid var\(--cor-destaque\);", css)
